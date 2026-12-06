@@ -2,7 +2,7 @@ import { Zap, BadgePercent, ShieldCheck } from 'lucide-react'
 import { useSite } from '../context/SiteContext'
 
 const VALUES = [
-  { icon: Zap, title: 'Convenient', text: 'Order in a chat you already use. No account or sign-up needed.' },
+  { icon: Zap, title: 'Convenient', text: 'Order in a chat you and just pay, and we send the gas to your wallet.' },
   { icon: BadgePercent, title: 'Affordable', text: 'Orders start at just ₱50, so you only buy the gas you need.' },
   { icon: ShieldCheck, title: 'Reliable', text: 'Clear network labels and a person confirming every order before it is sent.' },
 ]
