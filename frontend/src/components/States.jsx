@@ -4,7 +4,7 @@ export function CardSkeletons({ count = 3 }) {
   ))
 }
 
-export function ErrorState({ message = "We couldn't load this right now. Check that the backend is running, then refresh." }) {
+export function ErrorState({ message = "We couldn't load this right now. Please refresh the page in a moment." }) {
   return <p className="rounded-2xl border border-line bg-surface p-6 text-sm text-muted">{message}</p>
 }
 

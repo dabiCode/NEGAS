@@ -5,6 +5,17 @@ const api = axios.create({
   timeout: 10000,
 })
 
+// The API always answers with JSON. Anything else (an HTML error or "Coming Soon" page while the
+// backend is down or misconfigured) is treated as a failed request, so pages show their error
+// state instead of crashing on unexpected data.
+api.interceptors.response.use((response) => {
+  const type = response.headers['content-type'] || ''
+  if (!type.includes('application/json') || typeof response.data !== 'object' || response.data === null) {
+    return Promise.reject(new Error(`Expected JSON from ${response.config.url}, got ${type || 'no content type'}`))
+  }
+  return response
+})
+
 export const getSettings = () => api.get('/settings/').then((r) => r.data)
 export const getNetworks = () => api.get('/networks/').then((r) => r.data)
 export const getProducts = (params = {}) => api.get('/products/', { params }).then((r) => r.data)
