@@ -1,0 +1,8 @@
+from django.apps import AppConfig
+
+
+class NetworksConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.networks"
+    label = "networks"
+    verbose_name = "Networks"

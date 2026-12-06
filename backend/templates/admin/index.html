@@ -1,0 +1,24 @@
+{% extends "admin/index.html" %}
+{% load negas_admin humanize %}
+
+{% block content %}
+{% negas_stats as s %}
+<style>
+  .negas-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .negas-stat { border: 1px solid var(--hairline-color); border-radius: 8px; padding: 14px 16px; background: var(--body-bg); }
+  .negas-stat b { display: block; font-size: 24px; margin-top: 4px; color: var(--body-fg); }
+  .negas-stat span { color: var(--body-quiet-color); font-size: 13px; }
+  .negas-stat a { font-size: 12px; }
+</style>
+<div class="negas-stats">
+  <div class="negas-stat"><span>Published products</span><b>{{ s.products }}</b></div>
+  <div class="negas-stat"><span>Orders recorded</span><b>{{ s.orders }}</b>
+    <a href="{% url 'admin:orders_order_changelist' %}?status__exact=pending">{{ s.pending_orders }} pending</a></div>
+  <div class="negas-stat"><span>Completed sales</span><b>₱{{ s.revenue|floatformat:2|intcomma }}</b></div>
+  <div class="negas-stat"><span>Average rating</span><b>{{ s.average_rating }} ★</b>
+    <span>{{ s.feedback_approved }} approved</span></div>
+  <div class="negas-stat"><span>Feedback to review</span><b>{{ s.feedback_awaiting }}</b>
+    <a href="{% url 'admin:feedback_feedback_changelist' %}?is_approved__exact=0">Review now</a></div>
+</div>
+{{ block.super }}
+{% endblock %}
