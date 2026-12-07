@@ -5,6 +5,7 @@ import { getFeedback, getFeedbackSummary, submitFeedback } from '../services/api
 import useApi from '../services/useApi'
 import StarRating from '../components/StarRating'
 import FeedbackCard from '../components/FeedbackCard'
+import ProofGallery from '../components/ProofGallery'
 import { EmptyState, ErrorState } from '../components/States'
 
 const EMPTY = { name: '', anonymous: false, rating: 0, comment: '', photo: null }
@@ -160,6 +161,8 @@ export default function Feedback() {
       </div>
 
       <div>
+        <ProofGallery />
+
         <div className="flex items-center gap-2">
           <h2 className="font-display text-2xl font-semibold">What customers say</h2>
           {summary.data?.count > 0 && (

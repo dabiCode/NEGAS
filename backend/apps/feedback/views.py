@@ -4,8 +4,8 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 
-from .models import Feedback
-from .serializers import FeedbackSerializer
+from .models import Feedback, Proof
+from .serializers import FeedbackSerializer, ProofSerializer
 
 
 class VisitorRateThrottle(ScopedRateThrottle):
@@ -45,3 +45,11 @@ class FeedbackViewSet(mixins.ListModelMixin, mixins.CreateModelMixin, viewsets.G
         data = Feedback.objects.filter(is_approved=True).aggregate(average=Avg("rating"), count=Count("id"))
         data["average"] = round(data["average"], 1) if data["average"] else None
         return Response(data)
+
+
+class ProofViewSet(viewsets.ReadOnlyModelViewSet):
+    """GET lists visible proofs. Read-only: proofs are added by the admin only."""
+
+    serializer_class = ProofSerializer
+    pagination_class = None
+    queryset = Proof.objects.filter(is_visible=True)

@@ -22,6 +22,7 @@ export const getProducts = (params = {}) => api.get('/products/', { params }).th
 export const getProduct = (id) => api.get(`/products/${id}/`).then((r) => r.data)
 export const getFeedback = (params = {}) => api.get('/feedback/', { params }).then((r) => r.data)
 export const getFeedbackSummary = () => api.get('/feedback/summary/').then((r) => r.data)
+export const getProofs = () => api.get('/proofs/').then((r) => r.data)
 export const submitFeedback = (data) => api.post('/feedback/', data).then((r) => r.data)
 
 const peso = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' })

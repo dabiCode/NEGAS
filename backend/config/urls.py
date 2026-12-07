@@ -4,7 +4,7 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from rest_framework.routers import DefaultRouter
 
-from apps.feedback.views import FeedbackViewSet
+from apps.feedback.views import FeedbackViewSet, ProofViewSet
 from apps.networks.views import NetworkViewSet
 from apps.products.views import ProductViewSet
 from apps.settings.views import SiteSettingsView
@@ -20,6 +20,7 @@ router.trailing_slash = "/?"
 router.register("networks", NetworkViewSet, basename="network")
 router.register("products", ProductViewSet, basename="product")
 router.register("feedback", FeedbackViewSet, basename="feedback")
+router.register("proofs", ProofViewSet, basename="proof")
 
 urlpatterns = [
     path("admin/", admin.site.urls),

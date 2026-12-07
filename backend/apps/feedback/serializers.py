@@ -1,7 +1,7 @@
 from django.conf import settings
 from rest_framework import serializers
 
-from .models import Feedback
+from .models import Feedback, Proof
 
 PHOTO_FORMATS = {"JPEG", "PNG", "WEBP", "GIF"}
 
@@ -38,4 +38,15 @@ class FeedbackSerializer(serializers.ModelSerializer):
         data["name"] = instance.display_name
         # Relative URL, so it works behind the Vite proxy and in production alike.
         data["photo"] = instance.photo.url if instance.photo else None
+        return data
+
+
+class ProofSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Proof
+        fields = ["id", "image", "caption", "created_at"]
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data["image"] = instance.image.url  # relative, like feedback photos
         return data
