@@ -3,10 +3,14 @@ import { BadgeCheck, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { getProofs } from '../services/api'
 import useApi from '../services/useApi'
 
+// How many pictures show before the visitor clicks "See all".
+const PREVIEW_COUNT = 7
+
 // Pictures the admin posts as proof of real orders. Visitors can only view them.
 export default function ProofGallery() {
   const { data } = useApi(getProofs)
   const [open, setOpen] = useState(null) // index of the picture shown full size
+  const [showAll, setShowAll] = useState(false)
 
   const count = data?.length || 0
   const step = (d) => setOpen((i) => (i + d + count) % count)
@@ -33,10 +37,10 @@ export default function ProofGallery() {
       <h2 className="flex items-center gap-2 font-display text-2xl font-semibold">
         <BadgeCheck size={22} className="text-flame" /> Proofs
       </h2>
-      <p className="mt-1 text-sm text-muted">Real orders and deliveries, posted by NEGAS.</p>
+      <p className="mt-1 text-sm text-muted">We post every new transaction as it happens. Old proofs are removed, so you know we're active.</p>
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {data.map((p, i) => (
+        {(showAll ? data : data.slice(0, PREVIEW_COUNT)).map((p, i) => (
           <button
             key={p.id}
             type="button"
@@ -53,6 +57,17 @@ export default function ProofGallery() {
           </button>
         ))}
       </div>
+
+      {count > PREVIEW_COUNT && (
+        <button
+          type="button"
+          onClick={() => setShowAll((v) => !v)}
+          aria-expanded={showAll}
+          className="mt-4 rounded-full border border-line px-5 py-2 text-sm font-medium text-text hover:border-flame hover:text-flame focus:outline-none focus-visible:ring-2 focus-visible:ring-flame"
+        >
+          {showAll ? 'Show less' : `See all (${count})`}
+        </button>
+      )}
 
       {current && (
         <div
